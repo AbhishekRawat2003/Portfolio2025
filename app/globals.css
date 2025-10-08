@@ -1,0 +1,770 @@
+/* ========================================================================= */
+/* 1. Base Setup & Variables */
+/* ========================================================================= */
+:root {
+    /* Color Palette */
+    --color-primary: #12112E;
+    /* Dark Background */
+    --color-secondary: #E1D2F3;
+    /* Light Text/Secondary Accent */
+    --color-tertiary: #F06543;
+    /* Orange Accent */
+
+    /* Spacing Scale (based on 0.5rem) */
+    --space-xs: 0.5rem;
+    /* 8px */
+    --space-sm: 1rem;
+    /* 16px */
+    --space-md: 2rem;
+    /* 32px */
+    --space-lg: 3rem;
+    /* 48px */
+    --space-xl: 4rem;
+    /* 64px */
+
+    /* Font Scale */
+    --font-size-sm: 0.9rem;
+    --font-size-base: 1rem;
+    --font-size-md: 1.25rem;
+    --font-size-lg: 1.5rem;
+    --font-size-xl: 2.5rem;
+    --font-size-xxl: 3rem;
+}
+
+@font-face {
+    font-family: 'spacegotresk';
+    src: url('/fonts/spaceGrotesk/SpaceGrotesk-VariableFont_wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+/* Global Reset & Body Styles */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-primary);
+    font-family: 'spacegotresk', sans-serif;
+    min-height: 100vh;
+    color: var(--color-secondary);
+    font-size: var(--font-size-base);
+    scroll-behavior: smooth;
+    /* Base font size */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+li {
+    list-style: none;
+}
+
+/* ========================================================================= */
+/* 2. Global Layout Structure */
+/* ========================================================================= */
+.home, .about, .project, .contact {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.mainscreen-1 {
+    overflow: hidden;
+    padding: 0;
+    /* Clear padding from here, apply to central section */
+}
+
+/* Side columns (hidden by default on small screens) */
+.mainscreen-1:first-child,
+.mainscreen-1:last-child {
+    flex: 1;
+    /* Use flexible sizing */
+    display: none;
+}
+
+/* Central content column */
+.mainscreen-1:nth-child(2) {
+    flex: 0 0 100%;
+    /* Take full width on small screens */
+    padding: var(--space-sm) var(--space-md);
+    max-width: 100%;
+}
+
+/* ========================================================================= */
+/* 3. Navigation */
+/* ========================================================================= */
+.navscreen {
+    padding: var(--space-sm) 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: var(--space-xl);
+}
+
+.navscreen-1 {
+    font-size: var(--font-size-lg);
+}
+
+.navscreen-1:first-child {
+    color: var(--color-tertiary);
+}
+
+.navscreen-1 ul {
+    display: flex;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+}
+
+.navscreen-1 ul li {
+    cursor: pointer;
+    font-weight: 300;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.navscreen-1 ul li:hover {
+    transform: scaleX(1.02);
+    color: var(--color-tertiary);
+}
+
+/* ========================================================================= */
+/* 4. Hero Section */
+/* ========================================================================= */
+.hero-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    /* Mobile default: stack */
+    padding: var(--space-sm);
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.hero-section-1 {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-sm) 0;
+}
+
+.hero-section-content {
+    font-size: var(--font-size-xl);
+    /* Mobile size */
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: left;
+    max-width: 500px;
+}
+
+.text {
+    color: var(--color-tertiary);
+    font-weight: 400;
+    font-size: var(--font-size-md);
+}
+
+.text-1 {
+    font-size: var(--font-size-xl);
+}
+
+/* VS Code Box */
+.vscode-box {
+    width: 100%;
+    max-width: 500px;
+    border-radius: var(--space-xs);
+    background: var(--color-primary);
+    box-shadow: 0 0.125rem 0.75rem var(--color-tertiary);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    margin: 0 auto;
+}
+
+.vscode-box:hover {
+    transform: none;
+    /* Disable hover scale on mobile */
+    cursor: default;
+}
+
+.vscode-titlebar {
+    display: flex;
+    align-items: center;
+    padding: 0.6rem var(--space-sm);
+    background: var(--color-primary);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.vscode-titlebar .dot {
+    height: 0.625rem;
+    width: 0.625rem;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 0.375rem;
+}
+
+.vscode-titlebar .red {
+    background: #ff5f56;
+}
+
+.vscode-titlebar .yellow {
+    background: #ffbd2e;
+}
+
+.vscode-titlebar .green {
+    background: #27c93f;
+}
+
+.vscode-titlebar .title {
+    margin-left: auto;
+    font-size: var(--font-size-sm);
+    color: var(--color-secondary);
+    font-weight: 500;
+}
+
+.vscode-content {
+    padding: 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.5rem;
+    /* background: rgba(255, 255, 255, 0.03);
+     */
+    background: var(--color-primary);
+}
+
+.code-block {
+    color: var(--color-secondary);
+    padding: var(--space-xs);
+    border-radius: 8px;
+    white-space: pre-wrap;
+    /* Enable wrapping */
+    word-break: break-word;
+    /* Force long words/strings to break */
+}
+
+/* Syntax Colors */
+.keyword {
+    color: #ff79c6;
+}
+
+.key {
+    color: #8be9fd;
+}
+
+.string {
+    color: #f1fa8c;
+}
+
+.boolean {
+    color: #50fa7b;
+}
+
+.func {
+    color: #ffb86c;
+}
+
+/* ========================================================================= */
+/* 5. About Section */
+/* ========================================================================= */
+.about-section {
+    display: flex;
+    flex-direction: column;
+    /* Mobile default: stack */
+    padding: var(--space-md) 0;
+    gap: var(--space-md);
+}
+
+.about-section-2 {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.about-section-2 .about-section-hero {
+    font-size: var(--font-size-md);
+    font-weight: 200;
+    /* padding: var(--space-sm); */
+    object-fit: cover;
+}
+
+.about-section-2 div {
+    padding-bottom: var(--space-sm);
+    text-align: justify;
+
+}
+
+.timeline-item p {
+    text-align: left;
+}
+
+.image {
+    width: 100%;
+    max-width: 400px;
+    height: auto;
+    border-radius: 0.25rem;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.image:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 15px var(--color-tertiary);
+    /* Tertiary color shadow on hover */
+}
+
+/* ========================================================================= */
+/* 6. Education Section */
+/* ========================================================================= */
+.education-hero {
+    padding: var(--space-md) 0;
+}
+
+.education-hero .timeline {
+    padding-left: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    /* Mobile default: stack */
+    gap: var(--space-md);
+    align-items: center;
+    justify-content: center;
+}
+
+.timeline-item {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--space-sm);
+    padding: var(--space-md);
+    width: 100%;
+    max-width: 500px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.timeline-item h6, .timeline-item h4, .timeline-item h5, .timeline-item p {
+    margin: 0.5rem 0;
+}
+
+.timeline-item h6 {
+    text-align: center;
+}
+
+.timeline-item:hover {
+    transform: translateY(-0.25rem);
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--space-sm);
+    padding: 2px;
+    background: linear-gradient(120deg, #00ff80, var(--color-tertiary), #00ff80);
+    background-size: 200% 200%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    -webkit-mask: linear-gradient(var(--color-secondary) 0 0) content-box, linear-gradient(var(--color-secondary) 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+
+.timeline-item:hover::before {
+    opacity: 1;
+}
+
+/* ========================================================================= */
+/* 7. Skills Section */
+/* ========================================================================= */
+.skills {
+    width: 100%;
+    margin: var(--space-md) auto;
+    overflow: hidden;
+    position: relative;
+    padding: var(--space-md);
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--space-sm);
+    padding: var(--space-md);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+    color: var(--color-secondary);
+}
+
+.skills-track {
+    display: flex;
+    gap: var(--space-sm);
+    width: max-content;
+    animation: scroll 20s linear infinite;
+}
+
+.skills:hover .skills-track {
+    animation-play-state: paused;
+}
+
+.skill {
+    border: 2px solid gainsboro;
+    border-radius: 10px;
+    padding: var(--space-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-xs);
+    color: var(--color-tertiary);
+    flex-shrink: 0;
+    /* Prevent shrinking in the track */
+    width: 8rem;
+    /* Set a fixed width for consistent look */
+}
+
+.skill-icon {
+    height: var(--space-xl);
+    width: var(--space-xl);
+    object-fit: contain;
+}
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* ========================================================================= */
+/* 8. Projects Section */
+/* ========================================================================= */
+.projects-section {
+    padding: var(--space-md) 0;
+    color: var(--color-secondary);
+    width: 100%;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* Adjusted min size */
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.project-card {
+    padding: var(--space-md);
+    border-radius: 15px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* Align text left */
+    justify-content: flex-start;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+    backdrop-filter: blur(12px);
+}
+
+.project-card:hover {
+    transform: translateY(-0.625rem);
+    box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.5);
+    background: var(--color-primary);
+    cursor: pointer;
+}
+
+.project-card img {
+    width: 100%;
+    height: 14rem;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: var(--space-sm);
+    box-shadow: 0 4px 15px var(--color-primary);
+}
+
+.project-card h3 {
+    font-size: var(--font-size-md);
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    color: var(--color-secondary);
+    align-self: center;
+    /* Center the title */
+}
+
+.project-card h3:hover {
+    color: var(--color-tertiary);
+}
+
+.project-card p {
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-sm);
+    color: var(--color-secondary);
+    text-align: left;
+    /* Ensure description is left-aligned */
+}
+
+.project-card a {
+    color: var(--color-tertiary);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+    margin-top: auto;
+    /* Push link to the bottom */
+}
+
+.project-card a:hover {
+    text-decoration: underline;
+    color: var(--color-secondary);
+}
+
+/* ========================================================================= */
+/* 9. Contact Section */
+/* ========================================================================= */
+.contact-section {
+    padding: var(--space-md) 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.contact-section-dark {
+    color: var(--color-secondary);
+}
+
+.contact-header {
+    padding-top: 10vh;
+    /* Consistent header spacing */
+    margin-bottom: var(--space-lg);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.contact-box h3 {
+    font-size: var(--font-size-md);
+    color: var(--color-secondary);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+}
+
+.contact-box p,
+.contact-box a {
+    color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    text-decoration: none;
+}
+
+.contact-box a:hover {
+    color: var(--color-tertiary);
+    text-decoration: underline;
+}
+
+.btn-outline {
+    margin-top: 0.625rem;
+    padding: 0.625rem 1.125rem;
+    border: 1px solid var(--color-secondary);
+    background: transparent;
+    color: var(--color-secondary);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+}
+
+.btn-outline:hover {
+    background: var(--color-secondary);
+    color: var(--color-primary);
+}
+
+.contact-footer {
+    text-align: center;
+    padding: 1.5rem var(--space-sm);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: auto;
+
+}
+
+.contact-footer p {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: #ccc;
+}
+
+.footer-links a {
+    margin: 0 0.625rem;
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================================================= */
+/* 10. Media Queries - Responsive Layout */
+/* ========================================================================= */
+
+/* Tablet & Smaller (Max-width 767px) - Primarily uses base styles */
+@media (max-width: 767px) {
+
+    /* Hide Navigation Links on small screens */
+    .navscreen .navscreen-1:last-child {
+        display: none;
+    }
+
+    /* Hero Section adjustments for better mobile flow */
+    .hero-section {
+        flex-direction: column-reverse;
+        /* Put code box below text */
+    }
+
+    /* Reduce spacing */
+    .mainscreen-1:nth-child(2) {
+        padding: var(--space-sm);
+    }
+
+    /* Smaller VS Code Box */
+    .vscode-box {
+        max-width: 95%;
+    }
+
+    .vscode-content {
+        padding: 0.6rem;
+        font-size: 0.8rem;
+        line-height: 1.4rem;
+    }
+}
+
+
+/* Tablet and Larger Screens (Min-width 768px) */
+@media (min-width: 768px) {
+
+    /* Restore two-column layout */
+    .hero-section {
+        flex-direction: row;
+    }
+
+    /* Restore larger font sizes */
+    .hero-section-content {
+        font-size: var(--font-size-xxl);
+        text-align: left;
+    }
+
+    .text-1 {
+        font-size: var(--font-size-xxl);
+    }
+
+    .text {
+        font-size: var(--font-size-lg);
+    }
+
+    .text-2 {
+        font-size: var(--font-size-xxl);
+    }
+
+    /* Restore hover scale on VS Code box */
+    .vscode-box {
+        max-width: 600px;
+    }
+
+    .vscode-box:hover {
+        transform: scale(1.01);
+        cursor: not-allowed;
+    }
+
+    /* Restore code block padding/sizing */
+    .vscode-content {
+        padding: var(--space-sm);
+        font-size: 0.95rem;
+        line-height: 1.6rem;
+    }
+
+    /* About & Education Sections Side-by-Side */
+    .about-section {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .about-section-2 {
+        flex: 2;
+    }
+
+    .about-section-2 div {
+        text-align: justify;
+    }
+
+
+
+    .about-section-hero {
+        display: flex;
+        padding-right: var(--space-md);
+    }
+
+    .image {
+        max-width: 100%;
+        margin: 0;
+        margin-left: var(--space-md);
+    }
+
+    .education-hero .timeline {
+        flex-direction: row;
+        padding-left: 0;
+    }
+}
+
+/* Desktop Screens (Min-width 1024px) */
+@media (min-width: 1024px) {
+
+    /* Show side columns */
+    .mainscreen-1:first-child,
+    .mainscreen-1:last-child {
+        display: block;
+    }
+
+    /* Reduce central content column size to accommodate sidebars */
+    .mainscreen-1:nth-child(2) {
+        flex: 0 0 66.66%;
+        /* Adjust to fill space better */
+        max-width: 66.66%;
+        padding: var(--space-sm) var(--space-xl);
+    }
+}
+
+.fade-in-scroll {
+    opacity: 0;
+    /* Use a cubic-bezier for a smooth, springy feel */
+    transition: all 0.7s cubic-bezier(0.17, 0.55, 0.55, 1);
+}
+
+/* State for elements coming from the left */
+.slide-from-left {
+    transform: translateX(-50px);
+}
+
+/* State for elements coming from the right */
+.slide-from-right {
+    transform: translateX(50px);
+}
+
+
+.fade-in-scroll.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
