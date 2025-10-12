@@ -1,11 +1,10 @@
+// app/layout.tsx
 import type { Metadata } from "next";
-import { SpeedInsights } from "@vercel/speed-insights/next"
 import "./globals.css";
 import About from "./pages/about/page";
 import Projects from "./pages/projects/page";
 import Contact from "./pages/contact/page";
 
-// app/layout.js
 export const metadata: Metadata = {
   title: "Abhishek Rawat | Software Developer Portfolio",
   description:
@@ -25,12 +24,12 @@ export const metadata: Metadata = {
   authors: [{ name: "Abhishek Rawat", url: "https://github.com/AbhishekRawat2003" }],
   creator: "Abhishek Rawat",
   publisher: "Abhishek Rawat",
-  metadataBase: new URL("https://www.abhishekrawatportfolio.com"), // replace this with your deployed URL later
+  metadataBase: new URL("https://portfolio2025-abhishekrawat2003.vercel.app"),
   openGraph: {
     title: "Abhishek Rawat | Software Developer Portfolio",
     description:
       "Discover Abhishek Rawat’s software development journey, skills, and projects in Python, JavaScript, and Next.js.",
-    url: "https://www.abhishekrawatportfolio.com", // update this after deployment
+    url: "https://portfolio2025-abhishekrawat2003.vercel.app",
     siteName: "Abhishek Rawat Portfolio",
     images: [
       {
@@ -52,10 +51,9 @@ export const metadata: Metadata = {
     creator: "@abhishekrawat",
   },
   alternates: {
-    canonical: "https://www.abhishekrawatportfolio.com",
+    canonical: "https://portfolio2025-abhishekrawat2003.vercel.app",
   },
 };
-
 
 export default function RootLayout({
   children,
@@ -65,6 +63,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Google Site Verification */}
+        <meta
+          name="google-site-verification"
+          content="YOUR_GOOGLE_VERIFICATION_CODE_HERE"
+        />
         {/* Schema.org structured data for SEO */}
         <script
           type="application/ld+json"
@@ -73,7 +76,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               name: "Abhishek Rawat",
-              url: "https://www.abhishekrawatportfolio.com", //update in future
+              url: "https://portfolio2025-abhishekrawat2003.vercel.app",
               sameAs: [
                 "https://github.com/AbhishekRawat2003",
                 "https://www.linkedin.com/in/abhishekrawat2003",
@@ -101,7 +104,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body >
+      <body>
         {children}
         <About />
         <Projects />
