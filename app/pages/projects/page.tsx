@@ -2,47 +2,47 @@ export default function Projects() {
     const skills = [
         {
             image1: 'javascript.png',
-            title: 'Javascript',
+            title: 'Javascript'
         },
         {
             image1: 'react.png',
-            title: 'React',
+            title: 'React'
         },
         {
             image1: 'Next.js.png',
-            title: 'Next.js',
+            title: 'Next.js'
         },
         {
             image1: 'python.png',
-            title: 'Python',
+            title: 'Python'
         },
         {
             image1: 'django.png',
-            title: 'Django',
+            title: 'Django'
         },
         {
             image1: 'html.png',
-            title: 'HTML',
+            title: 'HTML'
         },
         {
             image1: 'css.png',
-            title: 'CSS',
+            title: 'CSS'
         },
         {
             image1: 'Tailwind CSS.png',
-            title: 'Tailwind CSS',
+            title: 'Tailwind CSS'
         },
         {
             image1: 'MySQL.png',
-            title: 'MySQL',
+            title: 'MySQL'
         },
         {
             image1: 'Docker.png',
-            title: 'Docker',
+            title: 'Docker'
         },
         {
             image1: 'C++ (CPlusPlus).png',
-            title: 'c++',
+            title: 'c++'
         },
 
 

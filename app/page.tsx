@@ -1,48 +1,53 @@
 'use client'
+
 import useScrollAnimation from "./hooks/useScrollAnimation";
-import Link from 'next/link'; // 1. Import the Link component
+import Link from 'next/link';
 
 export default function Home() {
-  const animateRef = useScrollAnimation('0px');
+  // Separate refs for multiple animated elements
+  const leftRef = useScrollAnimation('0px');
+  const rightRef = useScrollAnimation('0px');
 
   return (
     <div className="home">
 
+      {/* Empty top screen */}
       <div className="mainscreen-1"></div>
+
       <div className="mainscreen-1">
+        {/* Navigation */}
         <nav className="navscreen">
           <div className="navscreen-1 text">A.Rawat</div>
           <div className="navscreen-1">
             <ul>
-              {/* 2. Refactor to use Next.js <Link> for internal navigation */}
-              <li><Link href="#about" legacyBehavior passHref><a href="#about">About</a></Link></li>
-              <li><Link href="#skills" legacyBehavior passHref><a href="#skills">Skills</a></Link></li>
-              <li><Link href="#education" legacyBehavior passHref><a href="#education">Education</a></Link></li>
-              {/* Assuming you might add a blog section later */}
-              <li><Link href="/blog" legacyBehavior passHref><a href="/blog">Blog</a></Link></li>
-              <li><Link href="#contact" legacyBehavior passHref><a href="#contact">Contact</a></Link></li>
+              <li><Link href="#about">About</Link></li>
+              <li><Link href="#skills">Skills</Link></li>
+              <li><Link href="#education">Education</Link></li>
+              <li><Link href="/blog">Blog</Link></li>
+              <li><Link href="#contact">Contact</Link></li>
             </ul>
           </div>
         </nav>
 
+        {/* Hero Section */}
         <div className="hero-section" id="about">
-          {/* Left Hero Text Block (Slide from Left) */}
+
+          {/* Left Hero Text Block */}
           <div
             className="hero-section-1 fade-in-scroll slide-from-left"
-            ref={animateRef}
+            ref={leftRef}
           >
             <div className="hero-section-content">
               Hello,<br />
               This is <span className="text text-1 text-2">Abhishek Rawat</span>, a Passionate and Professional{" "}
               <span className="text text-1 text-2">Software Developer</span>.
             </div>
-
           </div>
 
-          {/* Right VS Code Box (Slide from Right) */}
+          {/* Right VS Code Box */}
           <div
             className="hero-section-1 fade-in-scroll slide-from-right"
-            ref={animateRef}
+            ref={rightRef}
           >
             <div className="vscode-box">
               <div className="vscode-titlebar">
@@ -55,41 +60,38 @@ export default function Home() {
                 <pre className="code-block">
                   <code>
                     <span className="keyword">const</span> coder = {"{"}<br />
-                    &nbsp;&nbsp;<span className="key">name</span>: <span className="string">'Abhishek Rawat'</span>,<br />
-                    &nbsp;&nbsp;<span className="key">skills</span>:[
-                    <span className="string">'Python'</span>,
-                    <span className="string">'JavaScript'</span>,
-                    <span className="string">'HTML'</span>,
-                    <span className="string">'CSS'</span>,
-                    <span className="string">'Docker'</span>,
-                    <span className="string">'Next.js'</span>,
+                    &nbsp;&nbsp;<span className="key">name</span>: <span className="string">&apos;Abhishek Rawat&apos;</span>,<br />
+                    &nbsp;&nbsp;<span className="key">skills</span>: [
+                    <span className="string">&apos;Python&apos;</span>,
+                    <span className="string">&apos;JavaScript&apos;</span>,
+                    <span className="string">&apos;HTML&apos;</span>,
+                    <span className="string">&apos;CSS&apos;</span>,
+                    <span className="string">&apos;Docker&apos;</span>,
+                    <span className="string">&apos;Next.js&apos;</span>,
                     <br />
-                    <span className="string">'MySQL'</span>
+                    <span className="string">&apos;MySQL&apos;</span>
                     ],<br />
-                    &nbsp;&nbsp;
-                    <span className="key">hardWorker</span>:
-                    <span className="boolean">true</span>,<br />
-                    &nbsp;&nbsp;<span className="key">quickLearner</span>:
-                    <span className="boolean">true</span>,<br />
-                    &nbsp;&nbsp;<span className="key">problemSolver</span>:
-                    <span className="boolean">true</span>,<br />
-                    &nbsp;&nbsp;hireable:
-                    <span className="func">function</span> () {"{"}<br />
+                    &nbsp;&nbsp;<span className="key">hardWorker</span>: <span className="boolean">true</span>,<br />
+                    &nbsp;&nbsp;<span className="key">quickLearner</span>: <span className="boolean">true</span>,<br />
+                    &nbsp;&nbsp;<span className="key">problemSolver</span>: <span className="boolean">true</span>,<br />
+                    &nbsp;&nbsp;<span className="key">hireable</span>: <span className="func">function</span> () {"{"}<br />
                     &nbsp;&nbsp;&nbsp;&nbsp;<span className="keyword">return</span> (<br />
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.hardWorker &&<br />
                     &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.problemSolver &&<br />
-                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.skills.length {">"}= 5<br />
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.skills.length {">="} 5<br />
                     &nbsp;&nbsp;&nbsp;&nbsp;);<br />
                     &nbsp;&nbsp;{"}"}<br />
                     {"};"}
                   </code>
                 </pre>
               </div>
-
             </div>
           </div>
+
         </div>
       </div>
+
+      {/* Empty bottom screen */}
       <div className="mainscreen-1"></div>
     </div>
   );
